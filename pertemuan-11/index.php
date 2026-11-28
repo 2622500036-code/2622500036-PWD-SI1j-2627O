@@ -9,6 +9,12 @@ require_once("koneksi.php");
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ. 
 $sql = "SELECT * FROM tbl_kontak_2622500036";
 $hasil = mysqli_query($koneksi, $sql);
+// P11: Mengambil hasil kueri sebagai larik asosiatif. 
+$dataKontak = []; 
+while ($baris = mysqli_fetch_assoc($hasil)) { 
+  $dataKontak[] = $baris; 
+} 
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") { 
   $nama = trim((string) ($_POST["nama"] ?? "")); 
   $email = trim((string) ($_POST["email"] ?? "")); 
