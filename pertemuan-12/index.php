@@ -1,6 +1,6 @@
 <?php 
-#dimatikan pada P11 
-#session_start(); 
+
+session_start(); #p12
  
 require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat ulang jika sudah dimuat sebelumnya.
 #P11 
