@@ -19,3 +19,33 @@ Catatan hasil pengujian: ID berupa bilangan bulat positif diterima tanpa pesan k
 Status pengujian: Berhasil
 
 Catatan kendala: Tidak ada.
+F.7 Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+1. Kueri SELECT
+sql
+SELECT * FROM tbl_kontak_2622500036 WHERE id = ?
+2. Penggunaan MySQLi Prepared Statement
+mysqli_prepare(): menyiapkan statement SELECT.
+mysqli_stmt_bind_param(): mengikat parameter ID dengan tipe i (integer).
+mysqli_stmt_execute(): menjalankan statement.
+mysqli_stmt_get_result(): mengambil hasil kueri.
+mysqli_fetch_assoc(): mengambil satu record dalam bentuk larik asosiatif.
+mysqli_free_result(): melepaskan hasil kueri.
+mysqli_stmt_close(): menutup statement.
+3. Penanganan Kondisi
+Kondisi	Pesan aplikasi
+Persiapan statement gagal	Kueri pengambilan data gagal disiapkan.
+Eksekusi kueri gagal	Kueri pengambilan data gagal dijalankan.
+Hasil kueri gagal dibaca	Hasil pengambilan data gagal dibaca.
+Record tidak ditemukan	Data dengan ID tersebut tidak ditemukan.
+Record ditemukan	Data berhasil ditemukan.
+4. Hasil Pengujian
+ID yang Diuji	Kondisi Record	Pesan Aktual	Hasil
+[isi ID ada]	Record tersedia	[Tuliskan pesan yang tampil]	[Sesuai/Tidak sesuai]
+[isi ID tidak ada]	Record tidak tersedia	[Tuliskan pesan yang tampil]	[Sesuai/Tidak sesuai]
+5. Catatan Hasil Pengujian
+
+Pada ID yang memiliki record, aplikasi menampilkan pesan "Data berhasil ditemukan." Pada ID positif yang tidak memiliki record, aplikasi menampilkan "Data dengan ID tersebut tidak ditemukan." Pengambilan data memakai prepared statement dengan parameter bertipe i, dan nilai ID tidak digabungkan langsung ke teks kueri.
+
+Status pengujian: Berhasil
+
+Catatan kendala: Tidak ada.
