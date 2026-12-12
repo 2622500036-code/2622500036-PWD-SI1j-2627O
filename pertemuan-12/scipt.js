@@ -1,5 +1,7 @@
+// Navigasi responsif. 
 const navToggle = document.getElementById("navToggle"); 
-const navMenu = document.getElementById("navMenu");
+const navMenu = document.getElementById("navMenu"); 
+ 
 if (navToggle && navMenu) { 
   navToggle.addEventListener("click", () => { 
     const isOpen = navMenu.classList.toggle("nav-open"); 
@@ -12,8 +14,6 @@ if (navToggle && navMenu) {
 } 
  
 // Validasi formulir Kontak. 
-// Selector menggunakan atribut/class, bukan ID formulir tertentu, 
-// sehingga formulir lain dapat ditambahkan dengan ID yang berbeda. 
 const contactForms = document.querySelectorAll( 
   'form[data-validation="contact"]', 
 ); 
@@ -71,10 +71,10 @@ contactForms.forEach((contactForm) => {
     } 
  
     if ( 
-      semesterInput.value.trim() === "" ||
-        !Number.isInteger(semester) || 
+      semesterInput.value.trim() === "" || 
+      !Number.isInteger(semester) || 
       semester < 1 || 
-      semester > 14 
+   semester > 14 
     ) { 
       tampilkanKesalahan("Semester harus diisi dengan angka 1 sampai 14."); 
       return; 
@@ -106,7 +106,6 @@ contactForms.forEach((contactForm) => {
     } 
  
     // Mengirim formulir setelah seluruh validasi JavaScript berhasil. 
-    // HTMLFormElement.submit() tidak memicu event submit kembali. 
     contactForm.submit(); 
   }); 
  
@@ -123,4 +122,4 @@ contactForms.forEach((contactForm) => {
       formFeedback.className = "form-feedback"; 
     } 
   }); 
-});
+}); 
