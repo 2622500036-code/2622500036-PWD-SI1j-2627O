@@ -210,6 +210,10 @@ $recordDitemukan = ($dataEdit !== null);
 
 // Menentukan sumber nilai awal formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+// Mengubah data minat dari database menjadi larik.
+$minatForm = $recordDitemukan
+    ? array_map("trim", explode(",", (string) ($dataEdit["minat"] ?? "")))
+    : ($oldInput["minat"] ?? []);
 
 // P11: Mengambil data kontak dari database (setelah proses INSERT/redirect).
 $sql = "SELECT * FROM tbl_kontak_2622500036";
