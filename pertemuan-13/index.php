@@ -204,6 +204,12 @@ $oldInput = $_SESSION["old_input"] ?? [];
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+// P13: Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// Menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
 // P11: Mengambil data kontak dari database (setelah proses INSERT/redirect).
 $sql = "SELECT * FROM tbl_kontak_2622500036";

@@ -49,3 +49,29 @@ Pada ID yang memiliki record, aplikasi menampilkan pesan "Data berhasil ditemuka
 Status pengujian: Berhasil
 
 Catatan kendala: Tidak ada.
+G.1 Penentuan Sumber Nilai Formulir
+
+Kode (setelah unset($_SESSION["old_input"]);):
+
+php
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+Variabel	Fungsi
+$modeEdit	Menentukan apakah URL memuat parameter id
+$recordDitemukan	Menentukan apakah record berhasil diperoleh melalui SELECT
+$nilaiForm	Menentukan sumber nilai awal formulir
+$oldInput	Mempertahankan masukan sebelumnya pada formulir tambah
+
+Hasil pemeriksaan kode:
+
+Kode pengambilan $oldInput dari session: [Tetap tersedia/Tidak tersedia]
+Deklarasi $modeEdit: [Sesuai/Tidak sesuai]
+Deklarasi $recordDitemukan: [Sesuai/Tidak sesuai]
+Penentuan $nilaiForm: [Sesuai/Tidak sesuai]
+
+Catatan hasil pemeriksaan: Variabel $modeEdit, $recordDitemukan, dan $nilaiForm dideklarasikan setelah unset($_SESSION["old_input"]);. Kode $oldInput = $_SESSION["old_input"] ?? []; tetap tersedia, sehingga sumber nilai mode edit ($dataEdit) dan mode tambah ($oldInput) terpisah.
+
+Status pemeriksaan: Sesuai
+
+Catatan kendala: Tidak ada.
