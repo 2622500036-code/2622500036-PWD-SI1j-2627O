@@ -444,14 +444,16 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300"
                         placeholder="Tulis pesan Anda" required><?= bersihkan($oldInput["pesan"] ?? ""); ?></textarea>
                 </div>
-                 <p>
+                    <?php if ($modeEdit): ?>
+                    <p>
                         Formulir edit sedang dalam tahap penyajian data.
                         Penyimpanan perubahan akan diterapkan pada P14.
-                </p>
+                    </p>
+                <?php else: ?>
                  
                 <button type="submit">Kirim</button>
                 <button type="reset">Batal</button>
-               
+               <?php endif; ?>
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
             </form>
             <?php if (isset($_GET["id"])): ?> 

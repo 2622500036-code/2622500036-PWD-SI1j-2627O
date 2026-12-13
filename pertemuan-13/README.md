@@ -152,3 +152,25 @@ Catatan hasil pengujian: Pada formulir edit, radio jenis pesan, checkbox HTML da
 Status pengujian: Berhasil
 
 Catatan kendala: Tidak ada.
+G.5 Pengujian Mode Formulir Tambah dan Edit
+
+Pada mode edit, <form> mendapat onsubmit="return false;" dan atribut data-validation="contact" tidak dipasang. Tombol Kirim dan Batal diganti keterangan bahwa penyimpanan perubahan diterapkan pada P14.
+
+1. Mode Tambah
+Tombol Kirim: [Ditampilkan/Tidak ditampilkan]
+Tombol Batal: [Ditampilkan/Tidak ditampilkan]
+Validasi JavaScript: [Berfungsi/Tidak berfungsi]
+2. Mode Edit
+Data awal formulir: [Sesuai/Tidak sesuai]
+Tombol Kirim: [Ditampilkan/Tidak ditampilkan]
+Tombol Batal: [Ditampilkan/Tidak ditampilkan]
+Keterangan penyimpanan perubahan P14: [Ditampilkan/Tidak ditampilkan]
+Pengiriman formulir edit: [Dicegah/Tidak dicegah]
+
+Catatan hasil pengujian: Mode tambah menampilkan tombol Kirim dan Batal, dan validasi JavaScript berjalan seperti pada P12. Mode edit menampilkan data awal sesuai record, tidak menampilkan tombol Kirim dan Batal, serta menampilkan keterangan bahwa penyimpanan perubahan diterapkan pada P14. Pengiriman formulir edit dicegah oleh onsubmit="return false;".
+
+Batas implementasi P13: Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan pada P14.
+
+Status pengujian: Berhasil
+
+Catatan kendala: Tidak ada.
