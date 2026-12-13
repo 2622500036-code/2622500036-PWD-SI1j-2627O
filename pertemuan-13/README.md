@@ -103,3 +103,24 @@ Catatan hasil pemeriksaan: Data minat berbentuk teks dipisahkan dengan explode()
 Status pemeriksaan: Sesuai
 
 Catatan kendala: Tidak ada.
+G.3 Penerapan Nilai Awal pada Input dan Textarea
+Elemen	Sumber nilai	Pengamanan keluaran
+Nama	$nilaiForm["nama"]	bersihkan()
+Email	$nilaiForm["email"]	bersihkan()
+Semester	$nilaiForm["semester"]	bersihkan()
+Tanggal	$nilaiForm["tanggal"]	bersihkan()
+Pesan	$nilaiForm["pesan"]	bersihkan()
+
+Hasil pemeriksaan kode:
+
+Input nama: [Sesuai/Belum sesuai]
+Input email: [Sesuai/Belum sesuai]
+Input semester: [Sesuai/Belum sesuai]
+Input tanggal: [Sesuai/Belum sesuai]
+Textarea pesan: [Sesuai/Belum sesuai]
+
+Catatan hasil pemeriksaan: Input nama, email, semester, tanggal, dan textarea pesan sudah memakai $nilaiForm dan tetap diamankan dengan bersihkan(). Nilai textarea ditempatkan di antara tag pembuka dan penutup, bukan memakai atribut value.
+
+Status pemeriksaan: Sesuai
+
+Catatan kendala: Tidak ada.

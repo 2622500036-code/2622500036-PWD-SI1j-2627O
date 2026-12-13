@@ -215,17 +215,6 @@ $minatForm = $recordDitemukan
     ? array_map("trim", explode(",", (string) ($dataEdit["minat"] ?? "")))
     : ($oldInput["minat"] ?? []);
 
-// P11: Mengambil data kontak dari database (setelah proses INSERT/redirect).
-$sql = "SELECT * FROM tbl_kontak_2622500036";
-$hasil = mysqli_query($koneksi, $sql);
-if (!$hasil) {
-    die("Kueri SELECT gagal dijalankan.");
-}
-
-$dataKontak = [];
-while ($baris = mysqli_fetch_assoc($hasil)) {
-    $dataKontak[] = $baris;
-}
 
 // P6
 $nim = "2622500036";
@@ -389,42 +378,45 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
+             <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+                <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+                action="index.php" method="post" novalidate
+                <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
 
-            <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php"
-                method="post" novalidate>
+            
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label><br />
                     <input class="input-form" type="text" id="nama" name="nama"
                         placeholder="Masukkan nama lengkap" minlength="3" maxlength="50"
-                        value="<?= bersihkan($oldInput["nama"] ?? ""); ?>" required />
+                        value="<?= bersihkan($nilaiForm["nama"] ?? ""); ?>" required />
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email</label><br />
                     <input class="input-form" type="email" id="email" name="email"
                         placeholder="nama@email.com"
-                        value="<?= bersihkan($oldInput["email"] ?? ""); ?>" required />
+                        value="<?= bersihkan($nilaiForm["email"] ?? ""); ?>" required />
                 </div>
 
                 <div class="form-group">
                     <label for="semester">Semester</label><br />
                     <input class="input-form" type="number" id="semester" name="semester" min="1" max="14"
-                        value="<?= bersihkan($oldInput["semester"] ?? ""); ?>" required />
+                        value="<?= bersihkan($nilaiForm["semester"] ?? ""); ?>" required />
                 </div>
 
                 <div class="form-group">
                     <label for="tanggal">Tanggal Kunjungan</label><br />
                     <input class="input-form" type="date" id="tanggal" name="tanggal"
-                        value="<?= bersihkan($oldInput["tanggal"] ?? ""); ?>" required />
+                        value="<?= bersihkan($nilaiForm["tanggal"] ?? ""); ?>" required />
                 </div>
 
                 <div class="form-group">
                     <p>Jenis Pesan</p>
                     <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan"
-                        <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> required />
+                        <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> required />
                     <label for="pertanyaan">Pertanyaan</label>
                     <input type="radio" id="saran" name="jenis_pesan" value="saran"
-                        <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : ""; ?> />
+                        <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : ""; ?> />
                     <label for="saran">Saran</label>
                 </div>
 
@@ -452,9 +444,14 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300"
                         placeholder="Tulis pesan Anda" required><?= bersihkan($oldInput["pesan"] ?? ""); ?></textarea>
                 </div>
-
+                 <p>
+                        Formulir edit sedang dalam tahap penyajian data.
+                        Penyimpanan perubahan akan diterapkan pada P14.
+                </p>
+                 
                 <button type="submit">Kirim</button>
                 <button type="reset">Batal</button>
+               
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
             </form>
             <?php if (isset($_GET["id"])): ?> 
