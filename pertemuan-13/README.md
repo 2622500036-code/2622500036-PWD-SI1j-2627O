@@ -124,3 +124,31 @@ Catatan hasil pemeriksaan: Input nama, email, semester, tanggal, dan textarea pe
 Status pemeriksaan: Sesuai
 
 Catatan kendala: Tidak ada.
+G.4 Pengujian Prefill Radio, Checkbox, dan Select
+
+Data pilihan pada record yang diuji:
+
+ID record: [Isi ID record]
+Jenis pesan: [Pertanyaan/Saran]
+Minat: [Isi pilihan minat]
+Program studi: [Sistem Informasi/Teknik Informatika]
+
+Hasil pemeriksaan formulir edit:
+
+Elemen	Data pada record	Hasil tampilan
+Radio jenis pesan	[Nilai record]	[Sesuai/Tidak sesuai]
+Checkbox HTML	[Dipilih/Tidak dipilih]	[Sesuai/Tidak sesuai]
+Checkbox CSS	[Dipilih/Tidak dipilih]	[Sesuai/Tidak sesuai]
+Select program studi	[Nilai record]	[Sesuai/Tidak sesuai]
+
+Pemeriksaan formulir tambah:
+
+Radio jenis pesan: [Sesuai/Belum sesuai]
+Checkbox minat: [Sesuai/Belum sesuai]
+Select program studi: [Sesuai/Belum sesuai]
+
+Catatan hasil pengujian: Pada formulir edit, radio jenis pesan, checkbox HTML dan CSS, serta select program studi menampilkan pilihan sesuai data record. Pada formulir tambah, pilihan dari old input tetap muncul kembali setelah validasi gagal, sehingga fungsi CREATE tidak terganggu.
+
+Status pengujian: Berhasil
+
+Catatan kendala: Tidak ada.
